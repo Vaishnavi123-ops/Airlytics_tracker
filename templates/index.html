@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="static/main.css">
+
+  <title>Document</title>
+</head>
+<body>
+
+<h1>Welcome To Air Pollution MonitoringSystem </h1>
+<form method="POST">
+  <input type="text" name="city" placeholder="enter city" required style="height:30px; width:400px; font-size:20px;"></inputs>
+  <button type="submit" value="search" style="height:30px; width:100px; cursor:ponter; font-size:20px; border-radius:8px;" >submit</button>
+</form>
+
+<div style="display:flex; align-items:flex-start; gap:100px;">
+  
+  <div class= "card" style="flex:1;">
+
+    <h1>Air Quality Report</h1>
+    <p>======================================</p>
+
+    <h3>📍Your Location : {{ region }}</h3>
+    <p>🌫️ Air Quality Index (AQI) : {{ result2.aqi }}</p>
+    <p>🟤 CO Concentraton (CO): {{ result2.co }}  &micro;g/m&sup3;</p>
+    <p>🟢 NH3 Concentration (NH<sub>3</sub>) : {{ result2.nh3 }} &micro;g/m&sup3;</p>
+
+    <p>-------------------------------------------------</p>
+
+    <h3>🔎 Searched Location : {{City}}</h3>
+    <p>🌫️ Air Quality Index (AQI): {{ result1.aqi }}</p>
+    <p>🟤 CO Concentration (CO) : {{ result1.co }} &micro;g/m&sup3;</p>
+    <p>🟢 NH3 Concentration (NH<sub>3</sub>) : {{ result1.nh3 }} &micro;g/m&sup3;</p>
+
+    <p>=======================================</p>
+  </div>
+
+  <div class="card" style="flex:2;" margin="50px">
+    <h1>Graph</h1>
+    <img src="data:image/png;base64,{{ chart_data }}",alt="data not found">
+    
+      <p>
+      Searched City Status: 
+      {% if result1.aqi == 1 %}
+        <span style="color:green; font-weight:bold;">Good 😊</span>
+      {% elif result1.aqi == 2 %}
+        <span style="color:orange; font-weight:bold;">Bad 😐</span>
+      {% elif result1.aqi == 3 %}
+        <span style="color:red; font-weight:bold;">Very Bad 😷</span>
+      {% else %}
+        <span>Unknown</span>
+      {% endif %}
+      </p>
+    
+  </div>
+        
+</div>   
+
+</body>  
+</html>
